@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adaptive Dark Mode</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <h1>Adaptive Dark Mode</h1>
+      <span id="host" class="host" title="Current site"></span>
+    </header>
+
+    <section id="controls" class="controls">
+      <div class="row toggle-row">
+        <label for="toggle">Dark mode on this site</label>
+        <label class="switch">
+          <input type="checkbox" id="toggle" role="switch" aria-checked="false" />
+          <span class="slider-ui" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <label for="brightness">Brightness <output id="brightnessOut">100</output>%</label>
+        <input type="range" id="brightness" min="50" max="150" step="1" value="100" disabled />
+      </div>
+
+      <div class="row">
+        <label for="contrast">Contrast <output id="contrastOut">100</output>%</label>
+        <input type="range" id="contrast" min="50" max="150" step="1" value="100" disabled />
+      </div>
+      <p class="hint">Enable the site to adjust brightness and contrast.</p>
+    </section>
+
+    <p id="unsupported" class="unsupported" hidden>
+      Dark mode can't be applied to this page.
+    </p>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section class="sites">
+      <h2>Managed sites</h2>
+      <ul id="siteList" class="site-list"></ul>
+      <p id="noSites" class="empty" hidden>No sites configured yet.</p>
+    </section>
+
+    <script src="popup.js" defer></script>
+  </body>
+</html>
