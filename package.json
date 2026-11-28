@@ -1,6 +1,6 @@
 {
   "name": "adaptive-dark-mode",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "description": "Custom Chrome (MV3) extension for adaptive dark mode with per-site memory and brightness/contrast controls.",
   "type": "module",
   "private": true,

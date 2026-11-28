@@ -8,7 +8,7 @@
 import { build } from 'esbuild';
 import { rm, mkdir, cp, writeFile } from 'node:fs/promises';
 
-const VERSION = '1.0.1';
+const VERSION = '1.0.0';
 
 const base = {
   manifest_version: 3,
