@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build extension
+        run: npm run build
+
+      - name: Package zips
+        id: package
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          mkdir -p dist
+          ( cd build/chrome && zip -qr "../../dist/dark-mode-extension-chrome-${TAG}.zip" . )
+          ( cd build/firefox && zip -qr "../../dist/dark-mode-extension-firefox-${TAG}.zip" . )
+          ls -lh dist/
+
+      - name: Publish release and upload assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ASSETS=(
+            "dist/dark-mode-extension-chrome-${TAG}.zip#Chrome (MV3) build"
+            "dist/dark-mode-extension-firefox-${TAG}.zip#Firefox build"
+          )
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${ASSETS[@]}" --clobber
+          else
+            gh release create "$TAG" "${ASSETS[@]}" --title "$TAG" --generate-notes
+          fi
