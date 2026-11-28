@@ -4,6 +4,7 @@
   "description": "Custom Chrome (MV3) extension for adaptive dark mode with per-site memory and brightness/contrast controls.",
   "type": "module",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "build": "node build.mjs",
     "test": "vitest run",
