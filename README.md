@@ -1,5 +1,7 @@
 # Adaptive Dark Mode (Chrome MV3)
 
+[![CI](https://github.com/Byomkesh-dev/dark-mode-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/Byomkesh-dev/dark-mode-extension/actions/workflows/ci.yml)
+
 A custom Chrome extension that applies **adaptive dark mode** to any website using the
 [Dark Reader](https://www.npmjs.com/package/darkreader) engine (bundled locally — no remote code).
 Settings are remembered **per site**, with **brightness/contrast** controls and a **managed-sites**
