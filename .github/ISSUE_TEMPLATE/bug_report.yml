@@ -1,0 +1,68 @@
+name: Bug report
+description: Report something not working correctly in the extension
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to file a bug! Please fill out the details below.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including what you expected instead.
+      placeholder: On site X, enabling dark mode does nothing until I reload...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce it?
+      placeholder: |
+        1. Go to '...'
+        2. Click the extension icon
+        3. Toggle '...'
+        4. See the problem
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome / Chromium
+        - Firefox
+        - Edge
+        - Other (note in description)
+    validations:
+      required: true
+  - type: input
+    id: browser-version
+    attributes:
+      label: Browser version
+      placeholder: e.g. Chrome 131
+    validations:
+      required: false
+  - type: input
+    id: ext-version
+    attributes:
+      label: Extension version
+      description: Found on the extension's management page, or the release you installed.
+      placeholder: e.g. v1.0.0
+    validations:
+      required: false
+  - type: input
+    id: site
+    attributes:
+      label: Affected site(s)
+      description: The URL(s) where the issue occurs, if site-specific.
+      placeholder: e.g. https://example.com
+    validations:
+      required: false
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors / screenshots
+      description: Paste any errors from the page or extension console, or attach screenshots.
+    validations:
+      required: false
